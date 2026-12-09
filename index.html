@@ -1897,5 +1897,74 @@
     // Boot Firebase
     initFirebase();
   </script>
+   <script>
+(function ()
+ {
+  const KEY = "smart_tx_local_v1";
+  const readAll = () => {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+    catch { return []; }
+  };
+  const writeAll = (list) => {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
+  };
+  const todayISO = () => new Date().toISOString().split("T")[0];
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[m]));
+  window.__TX_LOCAL__ = { KEY, readAll, writeAll, todayISO, esc };
+})();
+</script>
+  <script>
+(function () {
+  const api = window.__TX_LOCAL__;
+  if (!api) return;
+
+  const injectSaved = () => {
+    const saved = api.readAll();
+    const tbody = document.getElementById("inProgressTableBody");
+    if (!tbody || !saved.length) return;
+    tbody.innerHTML = saved.map(tx => `
+      <tr class="hover:bg-slate-50/90 transition-colors">
+        <td class="py-3.5 px-4 font-bold text-slate-900">${api.esc(tx.customerName)}</td>
+        <td class="py-3.5 px-4"><span class="inline-block font-semibold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg text-xs">${api.esc(tx.transactionType)}</span></td>
+        <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 hidden md:table-cell">${api.esc(tx.dateReceived || api.todayISO())}</td>
+        <td class="py-3.5 px-4 text-xs font-bold text-slate-700">${api.esc(tx.expectedCompletionDate || "غير محدد")}</td>
+        <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">قيد التنفيذ (محلي)</span></td>
+        <td class="py-3.5 px-4 text-center text-xs text-slate-400">محفوظ محلياً</td>
+      </tr>
+    `).join("") + tbody.innerHTML;
+  };
+
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!form || !form.matches("form")) return;
+    const nameEl = form.querySelector('input[id*="CustomerName"]');
+    const typeEl = form.querySelector('select[id*="Type"]');
+    const recvEl = form.querySelector('input[id*="DateReceived"]');
+    const expEl  = form.querySelector('input[id*="ExpectedDate"]');
+    if (!nameEl || !typeEl) return;
+    const customerName = nameEl.value.trim();
+    const transactionType = typeEl.value.trim();
+    if (!customerName || !transactionType) return;
+
+    const list = api.readAll();
+    list.unshift({
+      id: "loc_" + Date.now(),
+      customerName,
+      transactionType,
+      dateReceived: (recvEl && recvEl.value) || api.todayISO(),
+      expectedCompletionDate: (expEl && expEl.value) || ""
+    });
+    api.writeAll(list);
+    setTimeout(injectSaved, 150);
+  }, true);
+
+  window.addEventListener("load", () => {
+    setTimeout(injectSaved, 300);
+    setTimeout(injectSaved, 1200);
+  });
+})();
+</script>
 </body>
 </html>
