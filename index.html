@@ -3,2020 +3,512 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام متابعة المعاملات الذكي | Smart Transactions Tracker</title>
-
-  <!-- Tailwind CSS -->
+  <title>متتبع المعاملات الذكي | Smart Transactions Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Font: Cairo & Tajawal for crisp Arabic typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f0f7ff',
-              100: '#e0effe',
-              600: '#1d4ed8',
-              700: '#1e40af',
-              800: '#1e3a8a',
-              900: '#0f172a',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: #f1f5f9;
+      background-color: #f8fafc;
       color: #0f172a;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    /* Smooth Fade & Slide Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
-
-    /* Print Styles for Official Receipt */
-    @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #printReceiptArea, #printReceiptArea * {
-        visibility: visible !important;
-      }
-      #printReceiptArea {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        background: #ffffff !important;
-        padding: 24px !important;
-        z-index: 99999 !important;
-      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ==================== TOP NAVIGATION BAR ==================== -->
-  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
-        <!-- Office Brand & Title -->
-        <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-900/40 shrink-0">
-            <i class="fa-solid fa-file-shield text-xl text-white"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
-                نظام متابعة المعاملات الذكي
-              </h1>
-              <span class="hidden md:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-blue-300 border border-slate-700">
-                Smart Transactions Tracker
-              </span>
-            </div>
-            <p class="text-xs text-slate-400">
-              مكتب التخليص الجمركي ومتابعة المعاملات الحكومية والتجارية
-            </p>
-          </div>
-        </div>
-
-        <!-- Connection Badge & Primary CTA -->
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- Database Live Status -->
-          <div id="dbStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300">
-            <span id="dbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="dbStatusText">جاري الاتصال بقاعدة البيانات...</span>
-          </div>
-
-          <!-- Add Transaction Primary Button -->
-          <button
-            id="openAddModalBtn"
-            type="button"
-            class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md shadow-blue-950/50 transition-all cursor-pointer"
-          >
-            <i class="fa-solid fa-plus"></i>
-            <span>إضافة معاملة جديدة</span>
-          </button>
-        </div>
+  <!-- الشريط العلوي -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">متتبع المعاملات الذكي</h1>
+        <p class="text-xs text-slate-300 mt-0.5">حفظ محلي فوري على المتصفح بدون الحاجة لقاعدة بيانات خارجية</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="openAddModalBtn" type="button" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+          + معاملة جديدة
+        </button>
+        <button id="exportJsonBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 transition cursor-pointer">
+          تصدير نسخة
+        </button>
+        <label for="importJsonInput" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 transition cursor-pointer">
+          استيراد نسخة
+        </label>
+        <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
-    <!-- ==================== 1. DASHBOARD KPIs ==================== -->
-    <section aria-label="لوحة الإحصائيات">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Total Transactions -->
-        <div
-          onclick="setDashboardFilter('all')"
-          class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
-        >
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-500">إجمالي المعاملات</p>
-              <h2 id="kpiTotal" class="text-3xl font-extrabold text-slate-900 mt-1">0</h2>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 group-hover:bg-slate-900 group-hover:text-white text-slate-700 flex items-center justify-center transition-colors">
-              <i class="fa-solid fa-layer-group text-xl"></i>
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 mt-3 flex items-center gap-1">
-            <i class="fa-solid fa-database text-[10px]"></i>
-            <span>محفوظة بشكل دائم في قاعدة البيانات</span>
-          </p>
-        </div>
-
-        <!-- In Progress Transactions -->
-        <div
-          onclick="setDashboardFilter('in_progress')"
-          class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
-        >
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-500">معاملات قيد التنفيذ</p>
-              <h2 id="kpiInProgress" class="text-3xl font-extrabold text-blue-600 mt-1">0</h2>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-blue-600 group-hover:text-white text-blue-600 flex items-center justify-center transition-colors">
-              <i class="fa-solid fa-spinner text-xl"></i>
-            </div>
-          </div>
-          <p class="text-xs text-blue-600/80 mt-3 font-medium">
-            تشمل جميع المعاملات الجارية حالياً
-          </p>
-        </div>
-
-        <!-- Completed Transactions -->
-        <div
-          onclick="setDashboardFilter('completed')"
-          class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
-        >
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-500">معاملات مكتملة</p>
-              <h2 id="kpiCompleted" class="text-3xl font-extrabold text-emerald-600 mt-1">0</h2>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 group-hover:bg-emerald-600 group-hover:text-white text-emerald-600 flex items-center justify-center transition-colors">
-              <i class="fa-solid fa-circle-check text-xl"></i>
-            </div>
-          </div>
-          <p class="text-xs text-emerald-600/80 mt-3 font-medium">
-            تم إنجازها وتسليمها بنجاح
-          </p>
-        </div>
-
-        <!-- Overdue Transactions -->
-        <div
-          onclick="setDashboardFilter('overdue')"
-          class="bg-white rounded-2xl p-5 border border-rose-200/90 shadow-sm hover:shadow-md transition-all cursor-pointer group relative overflow-hidden"
-        >
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs sm:text-sm font-semibold text-rose-600">معاملات متأخرة</p>
-              <h2 id="kpiOverdue" class="text-3xl font-extrabold text-rose-600 mt-1">0</h2>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 group-hover:bg-rose-600 group-hover:text-white text-rose-600 flex items-center justify-center transition-colors">
-              <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-            </div>
-          </div>
-          <p class="text-xs text-rose-600/80 mt-3 font-medium">
-            تجاوزت التاريخ المتوقع للإنجاز
-          </p>
-        </div>
+    <!-- بطاقات الإحصائيات -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <p class="text-xs font-bold text-slate-500">إجمالي المعاملات</p>
+        <p id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+        <p class="text-xs font-bold text-amber-700">قيد التنفيذ</p>
+        <p id="kpiInProgress" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+        <p class="text-xs font-bold text-emerald-700">مكتملة</p>
+        <p id="kpiCompleted" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-sm">
+        <p class="text-xs font-bold text-rose-700">متأخرة / معلقة</p>
+        <p id="kpiDelayed" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</p>
       </div>
     </section>
 
-    <!-- ==================== 2. QUICK INLINE ADD / ACTION BAR & SEARCH ==================== -->
-    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <!-- Navigation Tabs -->
-        <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl">
-          <button
-            id="tabInProgress"
-            type="button"
-            onclick="switchMainTab('in_progress')"
-            class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-blue-700 shadow-sm cursor-pointer"
-          >
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <span>معاملات قيد التنفيذ</span>
-            <span id="badgeTabInProgress" class="px-2 py-0.5 text-xs rounded-full bg-blue-100 text-blue-700">0</span>
-          </button>
-
-          <button
-            id="tabCompleted"
-            type="button"
-            onclick="switchMainTab('completed')"
-            class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            <i class="fa-solid fa-check-double"></i>
-            <span>المعاملات المكتملة</span>
-            <span id="badgeTabCompleted" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700">0</span>
-          </button>
-
-          <button
-            id="tabQuickForm"
-            type="button"
-            onclick="switchMainTab('add_form')"
-            class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            <i class="fa-solid fa-file-circle-plus"></i>
-            <span>نموذج إضافة معاملة</span>
-          </button>
-        </div>
-
-        <!-- Helper Actions (Sample Seed only if user wants quick demo data) -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <button
-            id="seedDemoBtn"
-            type="button"
-            onclick="seedSampleTransactions()"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
-            title="إضافة 3 معاملات تجريبية حقيقية في قاعدة البيانات لتجربة النظام"
-          >
-            <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
-            <span>إضافة بيانات تجريبية</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Search & Filter Bar (Shown for In-Progress & Completed tabs) -->
-      <div id="searchFilterBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
-        <!-- Search Input -->
-        <div class="sm:col-span-2 relative">
-          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="ابحث باسم العميل، رقم الهاتف، أو نوع المعاملة..."
-            class="w-full pr-10 pl-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
-          />
-        </div>
-
-        <!-- Transaction Type Filter -->
-        <div>
-          <select
-            id="typeFilterSelect"
-            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
-          >
-            <option value="">جميع أنواع المعاملات</option>
-            <option value="تخليص جمركي وارد">تخليص جمركي وارد</option>
-            <option value="تخليص جمركي صادر">تخليص جمركي صادر</option>
-            <option value="تجديد رخصة تجارية">تجديد رخصة تجارية</option>
-            <option value="تصديق وثائق خارجية">تصديق وثائق خارجية</option>
-            <option value="إصدار شهادة منشأ">إصدار شهادة منشأ</option>
-            <option value="تخليص معاملة إقامة وعمل">تخليص معاملة إقامة وعمل</option>
-            <option value="تسجيل مركبة / شاحنة">تسجيل مركبة / شاحنة</option>
-            <option value="أخرى">أخرى</option>
-          </select>
-        </div>
-
-        <!-- Status / Overdue Sub-filter -->
-        <div class="flex items-center gap-2">
-          <select
-            id="overdueFilterSelect"
-            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
-          >
-            <option value="all">كل الحالات في القسم</option>
-            <option value="overdue_only">المتأخرة فقط (تجاوزت الموعد)</option>
-            <option value="on_time">ضمن الوقت المحدد</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. IN-PROGRESS TRANSACTIONS SECTION ==================== -->
-    <section id="sectionInProgress" class="space-y-4 animate-fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
-          <h2 class="text-lg font-extrabold text-slate-900">معاملات قيد التنفيذ</h2>
-          <span id="inProgressCountLabel" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">
-            0 معاملة
-          </span>
-        </div>
-        <p class="text-xs text-slate-500">
-          تُميّز المعاملات التي تجاوزت تاريخ الإنجاز المتوقع بشارة <span class="text-rose-600 font-bold">متأخرة</span> تلقائياً
-        </p>
-      </div>
-
-      <!-- Loading Skeleton -->
-      <div id="loadingIndicator" class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 shadow-sm">
-        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-blue-600 mb-3"></i>
-        <p class="text-sm font-semibold text-slate-600">جاري تحميل المعاملات من قاعدة البيانات...</p>
-      </div>
-
-      <!-- Empty State -->
-      <div id="emptyInProgressState" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200/80 shadow-sm">
-        <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
-          <i class="fa-solid fa-folder-open text-2xl"></i>
-        </div>
-        <h3 class="text-base font-bold text-slate-800">لا توجد معاملات قيد التنفيذ حالياً</h3>
-        <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-          يمكنك إضافة معاملة جديدة من الزر العلوي أو تعديل معايير البحث لعرض المعاملات المسجلة.
-        </p>
-        <button
-          type="button"
-          onclick="openTransactionModal()"
-          class="mt-4 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+    <!-- شريط البحث والتصفية -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="flex-1 flex flex-col sm:flex-row gap-3">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="ابحث باسم العميل، نوع المعاملة، أو رقم المرجع..."
+          class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+        />
+        <select
+          id="statusFilter"
+          class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"
         >
-          <i class="fa-solid fa-plus"></i>
-          <span>إضافة أول معاملة</span>
-        </button>
+          <option value="ALL">جميع الحالات</option>
+          <option value="قيد التنفيذ">قيد التنفيذ</option>
+          <option value="مكتملة">مكتملة</option>
+          <option value="معلقة">معلقة</option>
+        </select>
+      </div>
+      <button
+        id="clearAllBtn"
+        type="button"
+        class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-2.5 rounded-xl border border-rose-200 transition cursor-pointer"
+      >
+        حذف كل البيانات المحلية
+      </button>
+    </section>
+
+    <!-- جدول المعاملات -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">سجل المعاملات</h2>
+        <span id="visibleCountLabel" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">0 معاملة</span>
       </div>
 
-      <!-- Desktop Table & Mobile Cards Container -->
-      <div id="inProgressTableWrapper" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-right border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
-                <th class="py-3.5 px-4">العميل</th>
-                <th class="py-3.5 px-4">نوع المعاملة</th>
-                <th class="py-3.5 px-4 hidden md:table-cell">تاريخ الاستلام</th>
-                <th class="py-3.5 px-4">التاريخ المتوقع</th>
-                <th class="py-3.5 px-4">الحالة</th>
-                <th class="py-3.5 px-4 text-center">الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="inProgressTableBody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated dynamically from Firestore -->
-            </tbody>
-          </table>
-        </div>
+      <div id="tableWrapper" class="overflow-x-auto hidden">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 text-xs font-extrabold border-b border-slate-200">
+              <th class="py-3.5 px-4">المرجع</th>
+              <th class="py-3.5 px-4">اسم العميل</th>
+              <th class="py-3.5 px-4">نوع المعاملة</th>
+              <th class="py-3.5 px-4">تاريخ الاستلام</th>
+              <th class="py-3.5 px-4">الموعد المتوقع</th>
+              <th class="py-3.5 px-4">الحالة</th>
+              <th class="py-3.5 px-4">ملاحظات</th>
+              <th class="py-3.5 px-4 text-center">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTbody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="py-14 px-4 text-center">
+        <p class="text-slate-700 font-bold text-base">لا توجد معاملات محفوظة بعد</p>
+        <p class="text-slate-400 text-xs mt-1">اضغط على زر «+ معاملة جديدة» لإضافة أول معاملة وحفظها تلقائياً على متصفحك.</p>
       </div>
     </section>
 
-    <!-- ==================== 4. COMPLETED TRANSACTIONS SECTION ==================== -->
-    <section id="sectionCompleted" class="hidden space-y-4 animate-fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
-          <h2 class="text-lg font-extrabold text-slate-900">المعاملات المكتملة</h2>
-          <span id="completedCountLabel" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
-            0 معاملة
-          </span>
-        </div>
-        <p class="text-xs text-slate-500">
-          يمكنك عرض تفاصيل أي معاملة مكتملة، تعديلها، أو إعادتها إلى قائمة قيد التنفيذ
-        </p>
-      </div>
-
-      <!-- Empty State Completed -->
-      <div id="emptyCompletedState" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200/80 shadow-sm">
-        <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
-          <i class="fa-solid fa-clipboard-check text-2xl"></i>
-        </div>
-        <h3 class="text-base font-bold text-slate-800">لا توجد معاملات مكتملة مطابقة</h3>
-        <p class="text-xs text-slate-500 mt-1">
-          عند الضغط على زر "إتمام المعاملة" لأي معاملة قيد التنفيذ، ستنتقل تلقائياً إلى هذا القسم.
-        </p>
-      </div>
-
-      <!-- Completed Table -->
-      <div id="completedTableWrapper" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-right border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
-                <th class="py-3.5 px-4">العميل</th>
-                <th class="py-3.5 px-4">نوع المعاملة</th>
-                <th class="py-3.5 px-4 hidden md:table-cell">تاريخ الاستلام</th>
-                <th class="py-3.5 px-4 hidden sm:table-cell">تاريخ الإنجاز</th>
-                <th class="py-3.5 px-4">الحالة</th>
-                <th class="py-3.5 px-4 text-center">الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="completedTableBody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated dynamically from Firestore -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. DEDICATED ADD TRANSACTION FORM TAB ==================== -->
-    <section id="sectionInlineAddForm" class="hidden animate-fade-in">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center">
-              <i class="fa-solid fa-file-signature"></i>
-            </div>
-            <div>
-              <h2 class="text-base font-bold">تسجيل معاملة جديدة في النظام</h2>
-              <p class="text-xs text-slate-400">الحقول المميزة بعلامة (*) إلزامية للحفظ</p>
-            </div>
-          </div>
-        </div>
-
-        <form id="inlineTransactionForm" class="p-6 space-y-5" novalidate>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Customer Name -->
-            <div>
-              <label for="inlineCustomerName" class="block text-xs font-bold text-slate-700 mb-1.5">
-                الاسم الكامل للعميل <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="inlineCustomerName"
-                type="text"
-                placeholder="مثال: أحمد محمد العبدالله"
-                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-              />
-              <p id="inlineErrorName" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
-            </div>
-
-            <!-- Phone Number -->
-            <div>
-              <label for="inlinePhone" class="block text-xs font-bold text-slate-700 mb-1.5">
-                رقم الهاتف
-              </label>
-              <input
-                id="inlinePhone"
-                type="tel"
-                dir="ltr"
-                placeholder="079XXXXXXX / 05XXXXXXXX"
-                class="w-full px-3.5 py-2.5 text-sm text-right bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-              />
-              <p id="inlineErrorPhone" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
-            </div>
-
-            <!-- Transaction Type -->
-            <div>
-              <label for="inlineType" class="block text-xs font-bold text-slate-700 mb-1.5">
-                نوع المعاملة <span class="text-rose-600">*</span>
-              </label>
-              <select
-                id="inlineType"
-                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-              >
-                <option value="">-- اختر نوع المعاملة --</option>
-                <option value="تخليص جمركي وارد">تخليص جمركي وارد</option>
-                <option value="تخليص جمركي صادر">تخليص جمركي صادر</option>
-                <option value="تجديد رخصة تجارية">تجديد رخصة تجارية</option>
-                <option value="تصديق وثائق خارجية">تصديق وثائق خارجية</option>
-                <option value="إصدار شهادة منشأ">إصدار شهادة منشأ</option>
-                <option value="تخليص معاملة إقامة وعمل">تخليص معاملة إقامة وعمل</option>
-                <option value="تسجيل مركبة / شاحنة">تسجيل مركبة / شاحنة</option>
-                <option value="أخرى">أخرى (تحديد يدوي)</option>
-              </select>
-              <p id="inlineErrorType" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
-            </div>
-
-            <!-- Custom Type if "أخرى" selected -->
-            <div id="inlineCustomTypeContainer" class="hidden">
-              <label for="inlineCustomType" class="block text-xs font-bold text-slate-700 mb-1.5">
-                حدد نوع المعاملة المخصص <span class="text-rose-600">*</span>
-              </label>
-              <input
-                id="inlineCustomType"
-                type="text"
-                placeholder="اكتب نوع المعاملة..."
-                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-              />
-            </div>
-
-            <!-- Date Received -->
-            <div>
-              <label for="inlineDateReceived" class="block text-xs font-bold text-slate-700 mb-1.5">
-                تاريخ الاستلام
-              </label>
-              <input
-                id="inlineDateReceived"
-                type="date"
-                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-              />
-            </div>
-
-            <!-- Expected Completion Date -->
-            <div>
-              <label for="inlineExpectedDate" class="block text-xs font-bold text-slate-700 mb-1.5">
-                التاريخ المتوقع للإنجاز
-              </label>
-              <input
-                id="inlineExpectedDate"
-                type="date"
-                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-              />
-            </div>
-          </div>
-
-          <!-- Description -->
-          <div>
-            <label for="inlineDescription" class="block text-xs font-bold text-slate-700 mb-1.5">
-              وصف المعاملة والوثائق المرفقة
-            </label>
-            <textarea
-              id="inlineDescription"
-              rows="2"
-              placeholder="مثال: بيان جمركي رقم 4412 - فاتورة تجارية مصدقة - بوليصة شحن..."
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            ></textarea>
-          </div>
-
-          <!-- Notes -->
-          <div>
-            <label for="inlineNotes" class="block text-xs font-bold text-slate-700 mb-1.5">
-              ملاحظات إضافية للموظف
-            </label>
-            <textarea
-              id="inlineNotes"
-              rows="2"
-              placeholder="أي ملاحظات خاصة بالتواصل مع العميل أو الرسوم الجمركية..."
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            ></textarea>
-          </div>
-
-          <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-            <button
-              type="button"
-              onclick="resetInlineForm()"
-              class="px-4 py-2.5 text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
-            >
-              تفريغ الحقول
-            </button>
-            <button
-              id="inlineSubmitBtn"
-              type="submit"
-              class="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl shadow-md transition-all cursor-pointer"
-            >
-              <i class="fa-solid fa-floppy-disk"></i>
-              <span>حفظ المعاملة في قاعدة البيانات</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p class="font-semibold">
-        نظام متابعة المعاملات الذكي (Smart Transactions Tracker) — إدارة مكاتب التخليص الجمركي والوثائق
-      </p>
-      <p id="sessionUserDisplay" class="font-mono text-[11px] text-slate-400">
-        معرّف الجلسة: جاري التحميل...
-      </p>
-    </div>
-  </footer>
-
-  <!-- ==================== MODAL 1: ADD / EDIT TRANSACTION MODAL ==================== -->
-  <div id="transactionModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-fade-in my-auto">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center">
-            <i id="modalHeaderIcon" class="fa-solid fa-plus"></i>
-          </div>
-          <div>
-            <h3 id="modalTitle" class="text-base font-extrabold">إضافة معاملة جديدة</h3>
-            <p id="modalSubtitle" class="text-xs text-slate-400">أدخل بيانات العميل والمعاملة لحفظها مباشرة</p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onclick="closeTransactionModal()"
-          class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- نافذة إضافة / تعديل معاملة -->
+  <div id="txModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">إضافة معاملة جديدة</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <form id="modalTransactionForm" class="p-6 space-y-4" novalidate>
-        <input type="hidden" id="editTransactionId" value="" />
+      <form id="txForm" class="space-y-3.5">
+        <input type="hidden" id="editId" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Customer Name -->
+        <div>
+          <label for="customerName" class="block text-xs font-extrabold text-slate-700 mb-1">اسم العميل *</label>
+          <input id="customerName" type="text" required placeholder="مثال: أحمد محمود" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="modalCustomerName" class="block text-xs font-bold text-slate-700 mb-1.5">
-              الاسم الكامل للعميل <span class="text-rose-600">*</span>
-            </label>
-            <input
-              id="modalCustomerName"
-              type="text"
-              placeholder="الاسم الثلاثي أو اسم الشركة"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            />
-            <p id="modalErrorName" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
+            <label for="transactionType" class="block text-xs font-extrabold text-slate-700 mb-1">نوع المعاملة *</label>
+            <input id="transactionType" type="text" required placeholder="مثال: شحن وتخليص" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
           </div>
-
-          <!-- Phone Number -->
           <div>
-            <label for="modalPhone" class="block text-xs font-bold text-slate-700 mb-1.5">
-              رقم الهاتف
-            </label>
-            <input
-              id="modalPhone"
-              type="tel"
-              dir="ltr"
-              placeholder="079XXXXXXX"
-              class="w-full px-3.5 py-2.5 text-sm text-right bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            />
-            <p id="modalErrorPhone" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
-          </div>
-
-          <!-- Transaction Type -->
-          <div>
-            <label for="modalType" class="block text-xs font-bold text-slate-700 mb-1.5">
-              نوع المعاملة <span class="text-rose-600">*</span>
-            </label>
-            <select
-              id="modalType"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            >
-              <option value="">-- اختر نوع المعاملة --</option>
-              <option value="تخليص جمركي وارد">تخليص جمركي وارد</option>
-              <option value="تخليص جمركي صادر">تخليص جمركي صادر</option>
-              <option value="تجديد رخصة تجارية">تجديد رخصة تجارية</option>
-              <option value="تصديق وثائق خارجية">تصديق وثائق خارجية</option>
-              <option value="إصدار شهادة منشأ">إصدار شهادة منشأ</option>
-              <option value="تخليص معاملة إقامة وعمل">تخليص معاملة إقامة وعمل</option>
-              <option value="تسجيل مركبة / شاحنة">تسجيل مركبة / شاحنة</option>
-              <option value="أخرى">أخرى (تحديد يدوي)</option>
+            <label for="status" class="block text-xs font-extrabold text-slate-700 mb-1">الحالة</label>
+            <select id="status" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="قيد التنفيذ">قيد التنفيذ</option>
+              <option value="مكتملة">مكتملة</option>
+              <option value="معلقة">معلقة</option>
             </select>
-            <p id="modalErrorType" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
           </div>
+        </div>
 
-          <!-- Custom Type -->
-          <div id="modalCustomTypeContainer" class="hidden">
-            <label for="modalCustomType" class="block text-xs font-bold text-slate-700 mb-1.5">
-              اكتب نوع المعاملة <span class="text-rose-600">*</span>
-            </label>
-            <input
-              id="modalCustomType"
-              type="text"
-              placeholder="حدد نوع المعاملة..."
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            />
-          </div>
-
-          <!-- Date Received -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="modalDateReceived" class="block text-xs font-bold text-slate-700 mb-1.5">
-              تاريخ الاستلام
-            </label>
-            <input
-              id="modalDateReceived"
-              type="date"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            />
+            <label for="dateReceived" class="block text-xs font-extrabold text-slate-700 mb-1">تاريخ الاستلام</label>
+            <input id="dateReceived" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
           </div>
-
-          <!-- Expected Completion Date -->
           <div>
-            <label for="modalExpectedDate" class="block text-xs font-bold text-slate-700 mb-1.5">
-              التاريخ المتوقع للإنجاز
-            </label>
-            <input
-              id="modalExpectedDate"
-              type="date"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-            />
+            <label for="expectedDate" class="block text-xs font-extrabold text-slate-700 mb-1">الموعد المتوقع</label>
+            <input id="expectedDate" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
           </div>
         </div>
 
-        <!-- Description -->
         <div>
-          <label for="modalDescription" class="block text-xs font-bold text-slate-700 mb-1.5">
-            وصف المعاملة
-          </label>
-          <textarea
-            id="modalDescription"
-            rows="2"
-            placeholder="تفاصيل المعاملة، أرقام البيانات الجمركية، الجهة الحكومية..."
-            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-          ></textarea>
+          <label for="notes" class="block text-xs font-extrabold text-slate-700 mb-1">ملاحظات</label>
+          <textarea id="notes" rows="2" placeholder="أي تفاصيل إضافية..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
         </div>
 
-        <!-- Notes -->
-        <div>
-          <label for="modalNotes" class="block text-xs font-bold text-slate-700 mb-1.5">
-            ملاحظات
-          </label>
-          <textarea
-            id="modalNotes"
-            rows="2"
-            placeholder="ملاحظات إضافية..."
-            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-          ></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-          <button
-            type="button"
-            onclick="closeTransactionModal()"
-            class="px-4 py-2.5 text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
-          >
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="cancelModalBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
             إلغاء
           </button>
-          <button
-            id="modalSubmitBtn"
-            type="submit"
-            class="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl shadow-md transition-all cursor-pointer"
-          >
-            <i class="fa-solid fa-check"></i>
-            <span id="modalSubmitBtnText">حفظ المعاملة</span>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
+            حفظ المعاملة
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: TRANSACTION DETAILS & RECEIPT PRINT ==================== -->
-  <div id="detailsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden animate-fade-in my-auto">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-file-invoice text-blue-400 text-lg"></i>
-          <h3 class="text-base font-extrabold">بطاقة تفاصيل المعاملة</h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeDetailsModal()"
-          class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
+  <!-- تنبيه عائم -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 space-y-2 pointer-events-none"></div>
 
-      <div id="printReceiptArea" class="p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-          <div>
-            <p class="text-xs text-slate-400 font-semibold">مكتب التخليص الجمركي ومتابعة المعاملات</p>
-            <h4 id="detailCustomerName" class="text-xl font-extrabold text-slate-900 mt-0.5">--</h4>
-          </div>
-          <div id="detailStatusBadge"></div>
-        </div>
+  <script>
+    (() => {
+      const STORAGE_KEY = "smart_transactions_clean_v1";
 
-        <div class="grid grid-cols-2 gap-4 text-sm bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div>
-            <span class="block text-xs text-slate-400 font-semibold">رقم الهاتف</span>
-            <span id="detailPhone" class="font-bold text-slate-800" dir="ltr">--</span>
-          </div>
-          <div>
-            <span class="block text-xs text-slate-400 font-semibold">نوع المعاملة</span>
-            <span id="detailType" class="font-bold text-blue-700">--</span>
-          </div>
-          <div>
-            <span class="block text-xs text-slate-400 font-semibold">تاريخ الاستلام</span>
-            <span id="detailDateReceived" class="font-bold text-slate-800">--</span>
-          </div>
-          <div>
-            <span class="block text-xs text-slate-400 font-semibold">التاريخ المتوقع للإنجاز</span>
-            <span id="detailExpectedDate" class="font-bold text-slate-800">--</span>
-          </div>
-          <div id="detailCompletedAtBox" class="col-span-2 hidden pt-2 border-t border-slate-200">
-            <span class="block text-xs text-emerald-600 font-semibold">تاريخ الإنجاز الفعلي</span>
-            <span id="detailCompletedAt" class="font-bold text-emerald-700">--</span>
-          </div>
-        </div>
-
-        <div>
-          <span class="block text-xs font-bold text-slate-500 mb-1">وصف المعاملة:</span>
-          <p id="detailDescription" class="text-sm text-slate-700 bg-white p-3 rounded-xl border border-slate-200 min-h-[48px]">--</p>
-        </div>
-
-        <div>
-          <span class="block text-xs font-bold text-slate-500 mb-1">ملاحظات المكتب:</span>
-          <p id="detailNotes" class="text-sm text-slate-700 bg-white p-3 rounded-xl border border-slate-200 min-h-[48px]">--</p>
-        </div>
-
-        <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-100 flex justify-between">
-          <span>رقم المرجع: <span id="detailRefId" class="font-mono">--</span></span>
-          <span>نظام متابعة المعاملات الذكي</span>
-        </div>
-      </div>
-
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onclick="window.print()"
-          class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
-        >
-          <i class="fa-solid fa-print text-blue-600"></i>
-          <span>طباعة إيصال المعاملة</span>
-        </button>
-        <button
-          type="button"
-          onclick="closeDetailsModal()"
-          class="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
-        >
-          إغلاق
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 3: DELETE CONFIRMATION DIALOG ==================== -->
-  <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 text-center animate-fade-in">
-      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
-        <i class="fa-solid fa-trash-can text-2xl"></i>
-      </div>
-      <h3 class="text-lg font-extrabold text-slate-900">تأكيد حذف المعاملة</h3>
-      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-        هل أنت متأكد من حذف معاملة العميل
-        <span id="deleteTargetName" class="font-bold text-slate-900"></span>؟
-        <br />
-        <span class="text-xs text-rose-600 font-semibold">لا يمكن التراجع عن هذا الإجراء بعد الحذف.</span>
-      </p>
-
-      <div class="flex items-center justify-center gap-3 mt-6">
-        <button
-          type="button"
-          onclick="closeDeleteModal()"
-          class="flex-1 py-2.5 px-4 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
-        >
-          تراجع
-        </button>
-        <button
-          id="confirmDeleteBtn"
-          type="button"
-          class="flex-1 py-2.5 px-4 text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-60 rounded-xl shadow-md transition-colors cursor-pointer"
-        >
-          نعم، احذف المعاملة
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
-  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // ==================== 1. FIREBASE CONFIGURATION & INITIALIZATION ====================
-    const appId = typeof __app_id !== "undefined" ? __app_id : "smart-transactions-tracker";
-    const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
-
-    let app = null;
-    let auth = null;
-    let db = null;
-    let currentUser = null;
-    let unsubscribeSnapshot = null;
-
-    // Application State (Synced in real-time with Firestore)
-    let allTransactions = [];
-    let currentTab = "in_progress"; // 'in_progress' | 'completed' | 'add_form'
-    let pendingDeleteId = null;
-    let isSubmitting = false;
-    let lastSubmissionSignature = "";
-    let lastSubmissionTime = 0;
-
-    // Helper: Get today's date in YYYY-MM-DD format (local timezone)
-    function getTodayISO() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset();
-      const localDate = new Date(now.getTime() - offset * 60 * 1000);
-      return localDate.toISOString().split("T")[0];
-    }
-
-    // Helper: Check if a transaction is overdue
-    function isTransactionOverdue(tx) {
-      if (tx.status !== "in_progress") return false;
-      if (!tx.expectedCompletionDate) return false;
-      const today = getTodayISO();
-      return tx.expectedCompletionDate < today;
-    }
-
-    // Helper: Escape HTML to prevent XSS
-    function escapeHTML(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    // Helper: Toast Notification System
-    function showToast(message, type = "success") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-
-      const styles = {
-        success: "bg-emerald-900 text-white border-emerald-700",
-        error: "bg-rose-900 text-white border-rose-700",
-        info: "bg-slate-900 text-white border-slate-700"
+      const els = {
+        openAddModalBtn: document.getElementById("openAddModalBtn"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        cancelModalBtn: document.getElementById("cancelModalBtn"),
+        txModal: document.getElementById("txModal"),
+        modalTitle: document.getElementById("modalTitle"),
+        txForm: document.getElementById("txForm"),
+        editId: document.getElementById("editId"),
+        customerName: document.getElementById("customerName"),
+        transactionType: document.getElementById("transactionType"),
+        status: document.getElementById("status"),
+        dateReceived: document.getElementById("dateReceived"),
+        expectedDate: document.getElementById("expectedDate"),
+        notes: document.getElementById("notes"),
+        searchInput: document.getElementById("searchInput"),
+        statusFilter: document.getElementById("statusFilter"),
+        clearAllBtn: document.getElementById("clearAllBtn"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        importJsonInput: document.getElementById("importJsonInput"),
+        tableWrapper: document.getElementById("tableWrapper"),
+        emptyState: document.getElementById("emptyState"),
+        transactionsTbody: document.getElementById("transactionsTbody"),
+        visibleCountLabel: document.getElementById("visibleCountLabel"),
+        kpiTotal: document.getElementById("kpiTotal"),
+        kpiInProgress: document.getElementById("kpiInProgress"),
+        kpiCompleted: document.getElementById("kpiCompleted"),
+        kpiDelayed: document.getElementById("kpiDelayed"),
+        toastBox: document.getElementById("toastBox")
       };
 
-      const icons = {
-        success: "fa-circle-check text-emerald-400",
-        error: "fa-circle-exclamation text-rose-400",
-        info: "fa-circle-info text-blue-400"
-      };
-
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl border shadow-xl text-sm font-bold animate-fade-in ${styles[type] || styles.success}`;
-      toast.innerHTML = `
-        <i class="fa-solid ${icons[type] || icons.success} text-lg shrink-0"></i>
-        <span class="flex-1 leading-snug">${escapeHTML(message)}</span>
-      `;
-
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transform = "translateY(8px)";
-        toast.style.transition = "all 0.25s ease";
-        setTimeout(() => toast.remove(), 260);
-      }, 3600);
-    }
-
-    // Update Database Connection Badge UI
-    function setDbStatus(state, text) {
-      const dot = document.getElementById("dbStatusDot");
-      const label = document.getElementById("dbStatusText");
-      label.textContent = text;
-
-      if (state === "connected") {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
-      } else if (state === "error") {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
-      } else {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
-      }
-    }
-
-    // ==================== 2. FIRESTORE REAL-TIME LISTENER ====================
-    function getTransactionsCollectionRef() {
-      // Strictly following Rule 1: /artifacts/{appId}/public/data/{collectionName}
-      return collection(db, "artifacts", appId, "public", "data", "office_transactions");
-    }
-
-    function startRealtimeSync() {
-      if (!db || !currentUser) return;
-
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
       }
 
-      const colRef = getTransactionsCollectionRef();
+      function escapeHtml(str) {
+        return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch]));
+      }
 
-      unsubscribeSnapshot = onSnapshot(
-        colRef,
-        (snapshot) => {
-          const items = [];
-          snapshot.forEach((docSnap) => {
-            items.push({
-              id: docSnap.id,
-              ...docSnap.data()
-            });
-          });
+      function showToast(message, tone = "success") {
+        const div = document.createElement("div");
+        const colors = tone === "error"
+          ? "bg-rose-600 text-white"
+          : "bg-slate-900 text-white border border-slate-700";
+        div.className = `${colors} px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-lg`;
+        div.textContent = message;
+        els.toastBox.appendChild(div);
+        setTimeout(() => div.remove(), 2500);
+      }
 
-          // Sort in JavaScript memory (newest createdAt first) - Rule 2 compliant
-          items.sort((a, b) => {
-            const timeA = a.createdAtMs || 0;
-            const timeB = b.createdAtMs || 0;
-            return timeB - timeA;
-          });
-
-          allTransactions = items;
-          document.getElementById("loadingIndicator").classList.add("hidden");
-          setDbStatus("connected", "متصل بقاعدة البيانات السحابية");
-          renderDashboardAndTables();
-        },
-        (error) => {
-          console.error("Firestore onSnapshot error:", error);
-          document.getElementById("loadingIndicator").classList.add("hidden");
-          setDbStatus("error", "تعذر الاتصال بقاعدة البيانات");
-          showToast("حدث خطأ أثناء مزامنة البيانات: " + error.message, "error");
+      function loadAll() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error("Failed to read localStorage:", err);
+          return [];
         }
-      );
-    }
+      }
 
-    // Initialize Auth First (Rule 3)
-    async function initFirebase() {
-      try {
-        if (!firebaseConfig) {
-          throw new Error("إعدادات قاعدة البيانات غير متوفرة في البيئة الحالية.");
+      function saveAll(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          return true;
+        } catch (err) {
+          console.error("Failed to write localStorage:", err);
+          showToast("تعذر الحفظ في ذاكرة المتصفح", "error");
+          return false;
         }
+      }
 
-        app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
+      function openModal(item = null) {
+        els.txForm.reset();
+        if (item) {
+          els.modalTitle.textContent = "تعديل المعاملة";
+          els.editId.value = item.id;
+          els.customerName.value = item.customerName || "";
+          els.transactionType.value = item.transactionType || "";
+          els.status.value = item.status || "قيد التنفيذ";
+          els.dateReceived.value = item.dateReceived || todayISO();
+          els.expectedDate.value = item.expectedDate || "";
+          els.notes.value = item.notes || "";
         } else {
-          await signInAnonymously(auth);
+          els.modalTitle.textContent = "إضافة معاملة جديدة";
+          els.editId.value = "";
+          els.dateReceived.value = todayISO();
+          els.status.value = "قيد التنفيذ";
+        }
+        els.txModal.classList.remove("hidden");
+        els.txModal.classList.add("flex");
+        els.customerName.focus();
+      }
+
+      function closeModal() {
+        els.txModal.classList.add("hidden");
+        els.txModal.classList.remove("flex");
+      }
+
+      function getStatusBadge(status) {
+        if (status === "مكتملة") {
+          return `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">مكتملة</span>`;
+        }
+        if (status === "معلقة") {
+          return `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">معلقة</span>`;
+        }
+        return `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">قيد التنفيذ</span>`;
+      }
+
+      function updateKPIs(allItems) {
+        const today = todayISO();
+        const inProgress = allItems.filter((x) => x.status === "قيد التنفيذ").length;
+        const completed = allItems.filter((x) => x.status === "مكتملة").length;
+        const delayed = allItems.filter((x) => {
+          if (x.status === "معلقة") return true;
+          return x.status !== "مكتملة" && x.expectedDate && x.expectedDate < today;
+        }).length;
+
+        els.kpiTotal.textContent = String(allItems.length);
+        els.kpiInProgress.textContent = String(inProgress);
+        els.kpiCompleted.textContent = String(completed);
+        els.kpiDelayed.textContent = String(delayed);
+      }
+
+      function render() {
+        const allItems = loadAll();
+        updateKPIs(allItems);
+
+        const query = (els.searchInput.value || "").trim().toLowerCase();
+        const selectedStatus = els.statusFilter.value;
+
+        const filtered = allItems.filter((item) => {
+          const matchesStatus = selectedStatus === "ALL" || item.status === selectedStatus;
+          const haystack = `${item.code || ""} ${item.customerName || ""} ${item.transactionType || ""} ${item.notes || ""}`.toLowerCase();
+          const matchesQuery = !query || haystack.includes(query);
+          return matchesStatus && matchesQuery;
+        });
+
+        els.visibleCountLabel.textContent = `${filtered.length} معاملة`;
+
+        if (filtered.length === 0) {
+          els.tableWrapper.classList.add("hidden");
+          els.emptyState.classList.remove("hidden");
+          els.transactionsTbody.innerHTML = "";
+          return;
         }
 
-        onAuthStateChanged(auth, (user) => {
-          if (user) {
-            currentUser = user;
-            document.getElementById("sessionUserDisplay").textContent = `معرّف الجلسة: ${user.uid}`;
-            startRealtimeSync();
+        els.emptyState.classList.add("hidden");
+        els.tableWrapper.classList.remove("hidden");
+
+        els.transactionsTbody.innerHTML = filtered.map((item) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-500">${escapeHtml(item.code || "-")}</td>
+            <td class="py-3.5 px-4 font-extrabold text-slate-900">${escapeHtml(item.customerName)}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block bg-blue-50 text-blue-800 font-bold text-xs px-2.5 py-1 rounded-lg">
+                ${escapeHtml(item.transactionType)}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-semibold text-slate-600">${escapeHtml(item.dateReceived || "-")}</td>
+            <td class="py-3.5 px-4 text-xs font-bold text-slate-700">${escapeHtml(item.expectedDate || "غير محدد")}</td>
+            <td class="py-3.5 px-4">${getStatusBadge(item.status)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500 max-w-xs truncate">${escapeHtml(item.notes || "-")}</td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap space-x-1 space-x-reverse">
+              <button data-action="toggle" data-id="${escapeHtml(item.id)}" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                تبديل الحالة
+              </button>
+              <button data-action="edit" data-id="${escapeHtml(item.id)}" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 cursor-pointer">
+                تعديل
+              </button>
+              <button data-action="delete" data-id="${escapeHtml(item.id)}" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 cursor-pointer">
+                حذف
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      els.txForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const customerName = els.customerName.value.trim();
+        const transactionType = els.transactionType.value.trim();
+        if (!customerName || !transactionType) {
+          showToast("يرجى تعبئة اسم العميل ونوع المعاملة", "error");
+          return;
+        }
+
+        const list = loadAll();
+        const existingId = els.editId.value;
+
+        if (existingId) {
+          const idx = list.findIndex((x) => x.id === existingId);
+          if (idx !== -1) {
+            list[idx] = {
+              ...list[idx],
+              customerName,
+              transactionType,
+              status: els.status.value,
+              dateReceived: els.dateReceived.value || todayISO(),
+              expectedDate: els.expectedDate.value || "",
+              notes: els.notes.value.trim()
+            };
           }
-        });
-      } catch (err) {
-        console.error("Firebase Init Error:", err);
-        document.getElementById("loadingIndicator").classList.add("hidden");
-        setDbStatus("error", "خطأ في تهيئة قاعدة البيانات");
-        showToast("فشل الاتصال بقاعدة البيانات: " + err.message, "error");
-      }
-    }
-
-    // ==================== 3. RENDERING DASHBOARD & TABLES ====================
-    function renderDashboardAndTables() {
-      const totalCount = allTransactions.length;
-      const inProgressList = allTransactions.filter((t) => t.status === "in_progress");
-      const completedList = allTransactions.filter((t) => t.status === "completed");
-      const overdueList = inProgressList.filter((t) => isTransactionOverdue(t));
-
-      // Update KPI Cards
-      document.getElementById("kpiTotal").textContent = totalCount;
-      document.getElementById("kpiInProgress").textContent = inProgressList.length;
-      document.getElementById("kpiCompleted").textContent = completedList.length;
-      document.getElementById("kpiOverdue").textContent = overdueList.length;
-
-      // Update Tab Badges
-      document.getElementById("badgeTabInProgress").textContent = inProgressList.length;
-      document.getElementById("badgeTabCompleted").textContent = completedList.length;
-
-      // Apply Search & Filters
-      const searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
-      const typeFilter = document.getElementById("typeFilterSelect").value;
-      const overdueFilter = document.getElementById("overdueFilterSelect").value;
-
-      const filterFn = (tx) => {
-        const matchesSearch =
-          !searchQuery ||
-          (tx.customerName && tx.customerName.toLowerCase().includes(searchQuery)) ||
-          (tx.phone && tx.phone.toLowerCase().includes(searchQuery)) ||
-          (tx.transactionType && tx.transactionType.toLowerCase().includes(searchQuery)) ||
-          (tx.description && tx.description.toLowerCase().includes(searchQuery));
-
-        const matchesType = !typeFilter || tx.transactionType === typeFilter;
-
-        let matchesOverdue = true;
-        if (tx.status === "in_progress") {
-          const overdue = isTransactionOverdue(tx);
-          if (overdueFilter === "overdue_only") matchesOverdue = overdue;
-          if (overdueFilter === "on_time") matchesOverdue = !overdue;
-        }
-
-        return matchesSearch && matchesType && matchesOverdue;
-      };
-
-      const filteredInProgress = inProgressList.filter(filterFn);
-      const filteredCompleted = completedList.filter(filterFn);
-
-      renderInProgressTable(filteredInProgress);
-      renderCompletedTable(filteredCompleted);
-    }
-
-    function renderInProgressTable(list) {
-      const tbody = document.getElementById("inProgressTableBody");
-      const wrapper = document.getElementById("inProgressTableWrapper");
-      const emptyState = document.getElementById("emptyInProgressState");
-      const countLabel = document.getElementById("inProgressCountLabel");
-
-      countLabel.textContent = `${list.length} معاملة`;
-
-      if (list.length === 0) {
-        wrapper.classList.add("hidden");
-        emptyState.classList.remove("hidden");
-        tbody.innerHTML = "";
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-      wrapper.classList.remove("hidden");
-
-      tbody.innerHTML = list
-        .map((tx) => {
-          const overdue = isTransactionOverdue(tx);
-          const statusBadge = overdue
-            ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">
-                 <i class="fa-solid fa-triangle-exclamation text-[11px]"></i>
-                 <span>متأخرة</span>
-               </span>`
-            : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                 <i class="fa-solid fa-hourglass-half text-[11px]"></i>
-                 <span>قيد التنفيذ</span>
-               </span>`;
-
-          return `
-            <tr class="hover:bg-slate-50/90 transition-colors ${overdue ? "bg-rose-50/30" : ""}">
-              <td class="py-3.5 px-4">
-                <div class="font-bold text-slate-900">${escapeHTML(tx.customerName)}</div>
-                <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
-                  <i class="fa-solid fa-phone text-[10px] text-slate-400"></i>
-                  <span dir="ltr">${escapeHTML(tx.phone || "غير مسجل")}</span>
-                </div>
-              </td>
-              <td class="py-3.5 px-4">
-                <span class="inline-block font-semibold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg text-xs">
-                  ${escapeHTML(tx.transactionType)}
-                </span>
-                ${
-                  tx.description
-                    ? `<p class="text-xs text-slate-500 mt-1 line-clamp-1 max-w-xs">${escapeHTML(tx.description)}</p>`
-                    : ""
-                }
-              </td>
-              <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 hidden md:table-cell">
-                ${escapeHTML(tx.dateReceived || "-")}
-              </td>
-              <td class="py-3.5 px-4 text-xs font-bold ${overdue ? "text-rose-600" : "text-slate-700"}">
-                ${escapeHTML(tx.expectedCompletionDate || "غير محدد")}
-              </td>
-              <td class="py-3.5 px-4">
-                ${statusBadge}
-              </td>
-              <td class="py-3.5 px-4">
-                <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                  <!-- Complete Button -->
-                  <button
-                    type="button"
-                    onclick="markTransactionCompleted('${tx.id}')"
-                    title="إتمام المعاملة ونقلها للمكتملة"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-check"></i>
-                    <span>إتمام</span>
-                  </button>
-
-                  <!-- View Details Button -->
-                  <button
-                    type="button"
-                    onclick="viewTransactionDetails('${tx.id}')"
-                    title="عرض التفاصيل"
-                    class="p-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-eye"></i>
-                  </button>
-
-                  <!-- Edit Button -->
-                  <button
-                    type="button"
-                    onclick="openEditModal('${tx.id}')"
-                    title="تعديل المعاملة"
-                    class="p-2 rounded-lg text-slate-600 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-pen-to-square"></i>
-                  </button>
-
-                  <!-- Delete Button -->
-                  <button
-                    type="button"
-                    onclick="promptDeleteTransaction('${tx.id}')"
-                    title="حذف المعاملة"
-                    class="p-2 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    function renderCompletedTable(list) {
-      const tbody = document.getElementById("completedTableBody");
-      const wrapper = document.getElementById("completedTableWrapper");
-      const emptyState = document.getElementById("emptyCompletedState");
-      const countLabel = document.getElementById("completedCountLabel");
-
-      countLabel.textContent = `${list.length} معاملة`;
-
-      if (list.length === 0) {
-        wrapper.classList.add("hidden");
-        emptyState.classList.remove("hidden");
-        tbody.innerHTML = "";
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-      wrapper.classList.remove("hidden");
-
-      tbody.innerHTML = list
-        .map((tx) => {
-          return `
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-3.5 px-4">
-                <div class="font-bold text-slate-900">${escapeHTML(tx.customerName)}</div>
-                <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
-                  <i class="fa-solid fa-phone text-[10px] text-slate-400"></i>
-                  <span dir="ltr">${escapeHTML(tx.phone || "غير مسجل")}</span>
-                </div>
-              </td>
-              <td class="py-3.5 px-4">
-                <span class="inline-block font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg text-xs">
-                  ${escapeHTML(tx.transactionType)}
-                </span>
-                ${
-                  tx.description
-                    ? `<p class="text-xs text-slate-500 mt-1 line-clamp-1 max-w-xs">${escapeHTML(tx.description)}</p>`
-                    : ""
-                }
-              </td>
-              <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 hidden md:table-cell">
-                ${escapeHTML(tx.dateReceived || "-")}
-              </td>
-              <td class="py-3.5 px-4 text-xs font-bold text-emerald-700 hidden sm:table-cell">
-                ${escapeHTML(tx.completedAtDate || getTodayISO())}
-              </td>
-              <td class="py-3.5 px-4">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                  <i class="fa-solid fa-circle-check text-[11px]"></i>
-                  <span>مكتملة</span>
-                </span>
-              </td>
-              <td class="py-3.5 px-4">
-                <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                  <!-- Return to In Progress Button -->
-                  <button
-                    type="button"
-                    onclick="reopenTransaction('${tx.id}')"
-                    title="إعادة المعاملة إلى قيد التنفيذ"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-rotate-left"></i>
-                    <span>إعادة لقيد التنفيذ</span>
-                  </button>
-
-                  <!-- View Details Button -->
-                  <button
-                    type="button"
-                    onclick="viewTransactionDetails('${tx.id}')"
-                    title="عرض التفاصيل"
-                    class="p-2 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-eye"></i>
-                  </button>
-
-                  <!-- Edit Button -->
-                  <button
-                    type="button"
-                    onclick="openEditModal('${tx.id}')"
-                    title="تعديل المعاملة"
-                    class="p-2 rounded-lg text-slate-600 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-pen-to-square"></i>
-                  </button>
-
-                  <!-- Delete Button -->
-                  <button
-                    type="button"
-                    onclick="promptDeleteTransaction('${tx.id}')"
-                    title="حذف المعاملة"
-                    class="p-2 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                  >
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    // ==================== 4. CRUD DATABASE OPERATIONS ====================
-    function validateFormInputs({ customerName, phone, transactionType, customType }) {
-      const errors = {};
-
-      if (!customerName || customerName.trim().length < 2) {
-        errors.customerName = "يرجى إدخال الاسم الكامل للعميل (حرفان على الأقل).";
-      }
-
-      if (phone && phone.trim().length > 0) {
-        const cleanedPhone = phone.replace(/[\s\-\+\(\)]/g, "");
-        if (!/^\d{7,15}$/.test(cleanedPhone)) {
-          errors.phone = "يرجى إدخال رقم هاتف صحيح مكون من أرقام فقط.";
-        }
-      }
-
-      if (!transactionType) {
-        errors.transactionType = "يرجى اختيار نوع المعاملة.";
-      } else if (transactionType === "أخرى" && (!customType || customType.trim().length < 2)) {
-        errors.transactionType = "يرجى كتابة نوع المعاملة المخصص.";
-      }
-
-      return errors;
-    }
-
-    async function saveTransactionToFirestore(payload, editId = null, submitBtn = null) {
-      if (!db || !currentUser) {
-        showToast("قاعدة البيانات غير متصلة حالياً. يرجى الانتظار لحظات والمحاولة.", "error");
-        return false;
-      }
-
-      if (isSubmitting) return false;
-
-      // Duplicate accidental submission guard (within 5 seconds for identical customer + type)
-      const signature = `${payload.customerName.trim()}|${payload.transactionType}|${editId || "new"}`;
-      const now = Date.now();
-      if (!editId && signature === lastSubmissionSignature && now - lastSubmissionTime < 5000) {
-        showToast("تم حفظ هذه المعاملة للتو! تم منع التكرار التلقائي.", "info");
-        return false;
-      }
-
-      isSubmitting = true;
-      let originalBtnHTML = "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        originalBtnHTML = submitBtn.innerHTML;
-        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الحفظ...</span>`;
-      }
-
-      try {
-        if (editId) {
-          const docRef = doc(db, "artifacts", appId, "public", "data", "office_transactions", editId);
-          await updateDoc(docRef, {
-            ...payload,
-            updatedAt: serverTimestamp()
-          });
-          showToast("تم تحديث بيانات المعاملة بنجاح", "success");
+          if (saveAll(list)) {
+            closeModal();
+            render();
+            showToast("تم تحديث المعاملة بنجاح");
+          }
         } else {
-          const colRef = getTransactionsCollectionRef();
-          await addDoc(colRef, {
-            ...payload,
-            status: "in_progress",
-            createdAt: serverTimestamp(),
-            createdAtMs: Date.now(),
-            createdBy: currentUser.uid
-          });
-          lastSubmissionSignature = signature;
-          lastSubmissionTime = Date.now();
-          showToast("تم حفظ المعاملة بنجاح وإضافتها إلى قائمة قيد التنفيذ", "success");
+          const nextNum = list.length + 1;
+          const newTx = {
+            id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            code: `TX-${String(nextNum).padStart(4, "0")}`,
+            customerName,
+            transactionType,
+            status: els.status.value,
+            dateReceived: els.dateReceived.value || todayISO(),
+            expectedDate: els.expectedDate.value || "",
+            notes: els.notes.value.trim()
+          };
+          list.unshift(newTx);
+          if (saveAll(list)) {
+            closeModal();
+            render();
+            showToast("تم حفظ المعاملة محلياً");
+          }
         }
-        return true;
-      } catch (err) {
-        console.error("Save Transaction Error:", err);
-        showToast("حدث خطأ أثناء حفظ المعاملة: " + err.message, "error");
-        return false;
-      } finally {
-        isSubmitting = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnHTML;
-        }
-      }
-    }
-
-    // Mark transaction as Completed
-    window.markTransactionCompleted = async function (txId) {
-      if (!db || !currentUser) return;
-      try {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "office_transactions", txId);
-        await updateDoc(docRef, {
-          status: "completed",
-          completedAtDate: getTodayISO(),
-          updatedAt: serverTimestamp()
-        });
-        showToast("تم إتمام المعاملة ونقلها إلى قسم المعاملات المكتملة", "success");
-      } catch (err) {
-        console.error("Complete Error:", err);
-        showToast("تعذر تحديث حالة المعاملة: " + err.message, "error");
-      }
-    };
-
-    // Return Completed transaction back to In Progress
-    window.reopenTransaction = async function (txId) {
-      if (!db || !currentUser) return;
-      try {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "office_transactions", txId);
-        await updateDoc(docRef, {
-          status: "in_progress",
-          completedAtDate: null,
-          updatedAt: serverTimestamp()
-        });
-        showToast("تمت إعادة المعاملة إلى قائمة قيد التنفيذ", "info");
-      } catch (err) {
-        console.error("Reopen Error:", err);
-        showToast("تعذر إعادة المعاملة: " + err.message, "error");
-      }
-    };
-
-    // Delete Confirmation & Execution
-    window.promptDeleteTransaction = function (txId) {
-      const tx = allTransactions.find((item) => item.id === txId);
-      if (!tx) return;
-      pendingDeleteId = txId;
-      document.getElementById("deleteTargetName").textContent = `"${tx.customerName}"`;
-      const modal = document.getElementById("deleteConfirmModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    };
-
-    window.closeDeleteModal = function () {
-      pendingDeleteId = null;
-      const modal = document.getElementById("deleteConfirmModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    };
-
-    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
-      if (!pendingDeleteId || !db || !currentUser) return;
-      const btn = document.getElementById("confirmDeleteBtn");
-      btn.disabled = true;
-      btn.textContent = "جاري الحذف...";
-
-      try {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "office_transactions", pendingDeleteId);
-        await deleteDoc(docRef);
-        showToast("تم حذف المعاملة نهائياً من قاعدة البيانات", "success");
-        closeDeleteModal();
-      } catch (err) {
-        console.error("Delete Error:", err);
-        showToast("حدث خطأ أثناء الحذف: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "نعم، احذف المعاملة";
-      }
-    });
-
-    // ==================== 5. MODAL & FORM CONTROLLERS ====================
-    window.openTransactionModal = function () {
-      document.getElementById("editTransactionId").value = "";
-      document.getElementById("modalTitle").textContent = "إضافة معاملة جديدة";
-      document.getElementById("modalSubtitle").textContent = "أدخل بيانات العميل والمعاملة لحفظها مباشرة";
-      document.getElementById("modalSubmitBtnText").textContent = "حفظ المعاملة";
-      document.getElementById("modalHeaderIcon").className = "fa-solid fa-plus";
-
-      document.getElementById("modalTransactionForm").reset();
-      document.getElementById("modalDateReceived").value = getTodayISO();
-      document.getElementById("modalCustomTypeContainer").classList.add("hidden");
-      clearModalErrors();
-
-      const modal = document.getElementById("transactionModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      setTimeout(() => document.getElementById("modalCustomerName").focus(), 50);
-    };
-
-    window.openEditModal = function (txId) {
-      const tx = allTransactions.find((item) => item.id === txId);
-      if (!tx) return;
-
-      document.getElementById("editTransactionId").value = tx.id;
-      document.getElementById("modalTitle").textContent = "تعديل بيانات المعاملة";
-      document.getElementById("modalSubtitle").textContent = `تحديث سجل العميل: ${tx.customerName}`;
-      document.getElementById("modalSubmitBtnText").textContent = "حفظ التعديلات";
-      document.getElementById("modalHeaderIcon").className = "fa-solid fa-pen-to-square";
-
-      document.getElementById("modalCustomerName").value = tx.customerName || "";
-      document.getElementById("modalPhone").value = tx.phone || "";
-      document.getElementById("modalDateReceived").value = tx.dateReceived || "";
-      document.getElementById("modalExpectedDate").value = tx.expectedCompletionDate || "";
-      document.getElementById("modalDescription").value = tx.description || "";
-      document.getElementById("modalNotes").value = tx.notes || "";
-
-      const typeSelect = document.getElementById("modalType");
-      const standardOptions = Array.from(typeSelect.options).map((o) => o.value);
-      if (standardOptions.includes(tx.transactionType)) {
-        typeSelect.value = tx.transactionType;
-        document.getElementById("modalCustomTypeContainer").classList.add("hidden");
-        document.getElementById("modalCustomType").value = "";
-      } else {
-        typeSelect.value = "أخرى";
-        document.getElementById("modalCustomTypeContainer").classList.remove("hidden");
-        document.getElementById("modalCustomType").value = tx.transactionType || "";
-      }
-
-      clearModalErrors();
-      const modal = document.getElementById("transactionModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    };
-
-    window.closeTransactionModal = function () {
-      const modal = document.getElementById("transactionModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    };
-
-    function clearModalErrors() {
-      ["modalErrorName", "modalErrorPhone", "modalErrorType"].forEach((id) => {
-        const el = document.getElementById(id);
-        el.textContent = "";
-        el.classList.add("hidden");
-      });
-    }
-
-    function clearInlineErrors() {
-      ["inlineErrorName", "inlineErrorPhone", "inlineErrorType"].forEach((id) => {
-        const el = document.getElementById(id);
-        el.textContent = "";
-        el.classList.add("hidden");
-      });
-    }
-
-    // Toggle Custom Type Field
-    document.getElementById("modalType").addEventListener("change", (e) => {
-      const container = document.getElementById("modalCustomTypeContainer");
-      if (e.target.value === "أخرى") {
-        container.classList.remove("hidden");
-      } else {
-        container.classList.add("hidden");
-      }
-    });
-
-    document.getElementById("inlineType").addEventListener("change", (e) => {
-      const container = document.getElementById("inlineCustomTypeContainer");
-      if (e.target.value === "أخرى") {
-        container.classList.remove("hidden");
-      } else {
-        container.classList.add("hidden");
-      }
-    });
-
-    // Modal Form Submit
-    document.getElementById("modalTransactionForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearModalErrors();
-
-      const editId = document.getElementById("editTransactionId").value.trim() || null;
-      const customerName = document.getElementById("modalCustomerName").value.trim();
-      const phone = document.getElementById("modalPhone").value.trim();
-      const rawType = document.getElementById("modalType").value;
-      const customType = document.getElementById("modalCustomType").value.trim();
-      const dateReceived = document.getElementById("modalDateReceived").value;
-      const expectedCompletionDate = document.getElementById("modalExpectedDate").value;
-      const description = document.getElementById("modalDescription").value.trim();
-      const notes = document.getElementById("modalNotes").value.trim();
-
-      const errors = validateFormInputs({
-        customerName,
-        phone,
-        transactionType: rawType,
-        customType
       });
 
-      if (Object.keys(errors).length > 0) {
-        if (errors.customerName) {
-          const el = document.getElementById("modalErrorName");
-          el.textContent = errors.customerName;
-          el.classList.remove("hidden");
+      els.transactionsTbody.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const list = loadAll();
+        const item = list.find((x) => x.id === id);
+        if (!item) return;
+
+        if (action === "edit") {
+          openModal(item);
+        } else if (action === "toggle") {
+          const order = ["قيد التنفيذ", "مكتملة", "معلقة"];
+          const currentIdx = order.indexOf(item.status);
+          item.status = order[(currentIdx + 1) % order.length];
+          if (saveAll(list)) {
+            render();
+            showToast(`تم تغيير الحالة إلى: ${item.status}`);
+          }
+        } else if (action === "delete") {
+          const updated = list.filter((x) => x.id !== id);
+          if (saveAll(updated)) {
+            render();
+            showToast("تم حذف المعاملة");
+          }
         }
-        if (errors.phone) {
-          const el = document.getElementById("modalErrorPhone");
-          el.textContent = errors.phone;
-          el.classList.remove("hidden");
-        }
-        if (errors.transactionType) {
-          const el = document.getElementById("modalErrorType");
-          el.textContent = errors.transactionType;
-          el.classList.remove("hidden");
-        }
-        showToast("يرجى تصحيح الحقول المطلوبة قبل الحفظ", "error");
-        return;
-      }
-
-      const finalType = rawType === "أخرى" ? customType : rawType;
-      const submitBtn = document.getElementById("modalSubmitBtn");
-
-      const success = await saveTransactionToFirestore(
-        {
-          customerName,
-          phone,
-          transactionType: finalType,
-          dateReceived: dateReceived || getTodayISO(),
-          expectedCompletionDate,
-          description,
-          notes
-        },
-        editId,
-        submitBtn
-      );
-
-      if (success) {
-        closeTransactionModal();
-        if (!editId) {
-          switchMainTab("in_progress");
-        }
-      }
-    });
-
-    // Inline Form Submit
-    document.getElementById("inlineTransactionForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearInlineErrors();
-
-      const customerName = document.getElementById("inlineCustomerName").value.trim();
-      const phone = document.getElementById("inlinePhone").value.trim();
-      const rawType = document.getElementById("inlineType").value;
-      const customType = document.getElementById("inlineCustomType").value.trim();
-      const dateReceived = document.getElementById("inlineDateReceived").value;
-      const expectedCompletionDate = document.getElementById("inlineExpectedDate").value;
-      const description = document.getElementById("inlineDescription").value.trim();
-      const notes = document.getElementById("inlineNotes").value.trim();
-
-      const errors = validateFormInputs({
-        customerName,
-        phone,
-        transactionType: rawType,
-        customType
       });
 
-      if (Object.keys(errors).length > 0) {
-        if (errors.customerName) {
-          const el = document.getElementById("inlineErrorName");
-          el.textContent = errors.customerName;
-          el.classList.remove("hidden");
+      els.clearAllBtn.addEventListener("click", () => {
+        if (!loadAll().length) {
+          showToast("السجل فارغ أصلاً", "error");
+          return;
         }
-        if (errors.phone) {
-          const el = document.getElementById("inlineErrorPhone");
-          el.textContent = errors.phone;
-          el.classList.remove("hidden");
+        if (confirm("هل أنت متأكد من حذف جميع المعاملات المحفوظة على هذا المتصفح؟")) {
+          localStorage.removeItem(STORAGE_KEY);
+          render();
+          showToast("تم مسح جميع البيانات المحلية");
         }
-        if (errors.transactionType) {
-          const el = document.getElementById("inlineErrorType");
-          el.textContent = errors.transactionType;
-          el.classList.remove("hidden");
-        }
-        showToast("يرجى التأكد من تعبئة الحقول المطلوبة بشكل صحيح", "error");
-        return;
-      }
+      });
 
-      const finalType = rawType === "أخرى" ? customType : rawType;
-      const submitBtn = document.getElementById("inlineSubmitBtn");
+      els.exportJsonBtn.addEventListener("click", () => {
+        const data = loadAll();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `smart-transactions-${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("تم تصدير نسخة JSON");
+      });
 
-      const success = await saveTransactionToFirestore(
-        {
-          customerName,
-          phone,
-          transactionType: finalType,
-          dateReceived: dateReceived || getTodayISO(),
-          expectedCompletionDate,
-          description,
-          notes
-        },
-        null,
-        submitBtn
-      );
+      els.importJsonInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "[]"));
+            if (!Array.isArray(parsed)) throw new Error("Invalid format");
+            if (saveAll(parsed)) {
+              render();
+              showToast(`تم استيراد ${parsed.length} معاملة`);
+            }
+          } catch {
+            showToast("ملف JSON غير صالح", "error");
+          } finally {
+            els.importJsonInput.value = "";
+          }
+        };
+        reader.readAsText(file);
+      });
 
-      if (success) {
-        resetInlineForm();
-        switchMainTab("in_progress");
-      }
-    });
+      els.openAddModalBtn.addEventListener("click", () => openModal(null));
+      els.closeModalBtn.addEventListener("click", closeModal);
+      els.cancelModalBtn.addEventListener("click", closeModal);
+      els.txModal.addEventListener("click", (e) => {
+        if (e.target === els.txModal) closeModal();
+      });
 
-    window.resetInlineForm = function () {
-      document.getElementById("inlineTransactionForm").reset();
-      document.getElementById("inlineDateReceived").value = getTodayISO();
-      document.getElementById("inlineCustomTypeContainer").classList.add("hidden");
-      clearInlineErrors();
-    };
+      els.searchInput.addEventListener("input", render);
+      els.statusFilter.addEventListener("change", render);
 
-    // View Details Modal
-    window.viewTransactionDetails = function (txId) {
-      const tx = allTransactions.find((item) => item.id === txId);
-      if (!tx) return;
-
-      document.getElementById("detailCustomerName").textContent = tx.customerName || "--";
-      document.getElementById("detailPhone").textContent = tx.phone || "غير مسجل";
-      document.getElementById("detailType").textContent = tx.transactionType || "--";
-      document.getElementById("detailDateReceived").textContent = tx.dateReceived || "--";
-      document.getElementById("detailExpectedDate").textContent = tx.expectedCompletionDate || "غير محدد";
-      document.getElementById("detailDescription").textContent = tx.description || "لا يوجد وصف إضافي";
-      document.getElementById("detailNotes").textContent = tx.notes || "لا توجد ملاحظات";
-      document.getElementById("detailRefId").textContent = tx.id.slice(0, 10).toUpperCase();
-
-      const completedBox = document.getElementById("detailCompletedAtBox");
-      if (tx.status === "completed") {
-        completedBox.classList.remove("hidden");
-        document.getElementById("detailCompletedAt").textContent = tx.completedAtDate || getTodayISO();
-      } else {
-        completedBox.classList.add("hidden");
-      }
-
-      const badgeContainer = document.getElementById("detailStatusBadge");
-      if (tx.status === "completed") {
-        badgeContainer.innerHTML = `<span class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">مكتملة</span>`;
-      } else if (isTransactionOverdue(tx)) {
-        badgeContainer.innerHTML = `<span class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-200">متأخرة</span>`;
-      } else {
-        badgeContainer.innerHTML = `<span class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">قيد التنفيذ</span>`;
-      }
-
-      const modal = document.getElementById("detailsModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    };
-
-    window.closeDetailsModal = function () {
-      const modal = document.getElementById("detailsModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    };
-
-    // ==================== 6. TABS & DASHBOARD FILTER NAVIGATION ====================
-    window.switchMainTab = function (tabName) {
-      currentTab = tabName;
-
-      const tabInProgress = document.getElementById("tabInProgress");
-      const tabCompleted = document.getElementById("tabCompleted");
-      const tabQuickForm = document.getElementById("tabQuickForm");
-
-      const secInProgress = document.getElementById("sectionInProgress");
-      const secCompleted = document.getElementById("sectionCompleted");
-      const secForm = document.getElementById("sectionInlineAddForm");
-      const searchBar = document.getElementById("searchFilterBar");
-
-      const inactiveClass = "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
-      const activeClass = "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-blue-700 shadow-sm cursor-pointer";
-
-      tabInProgress.className = tabName === "in_progress" ? activeClass : inactiveClass;
-      tabCompleted.className = tabName === "completed" ? activeClass : inactiveClass;
-      tabQuickForm.className = tabName === "add_form" ? activeClass : inactiveClass;
-
-      secInProgress.classList.toggle("hidden", tabName !== "in_progress");
-      secCompleted.classList.toggle("hidden", tabName !== "completed");
-      secForm.classList.toggle("hidden", tabName !== "add_form");
-      searchBar.classList.toggle("hidden", tabName === "add_form");
-    };
-
-    window.setDashboardFilter = function (filterType) {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("typeFilterSelect").value = "";
-
-      if (filterType === "completed") {
-        document.getElementById("overdueFilterSelect").value = "all";
-        switchMainTab("completed");
-      } else if (filterType === "overdue") {
-        document.getElementById("overdueFilterSelect").value = "overdue_only";
-        switchMainTab("in_progress");
-      } else {
-        document.getElementById("overdueFilterSelect").value = "all";
-        switchMainTab("in_progress");
-      }
-
-      renderDashboardAndTables();
-    };
-
-    // ==================== 7. OPTIONAL DEMO DATA SEEDER (REAL FIRESTORE DOCS) ====================
-    window.seedSampleTransactions = async function () {
-      if (!db || !currentUser) {
-        showToast("يرجى الانتظار حتى يكتمل الاتصال بقاعدة البيانات", "error");
-        return;
-      }
-
-      const btn = document.getElementById("seedDemoBtn");
-      btn.disabled = true;
-
-      const today = new Date();
-      const formatOffsetDate = (daysOffset) => {
-        const d = new Date(today);
-        d.setDate(d.getDate() + daysOffset);
-        const offset = d.getTimezoneOffset();
-        return new Date(d.getTime() - offset * 60 * 1000).toISOString().split("T")[0];
-      };
-
-      const samples = [
-        {
-          customerName: "شركة الأفق للاستيراد والتصدير",
-          phone: "0795544332",
-          transactionType: "تخليص جمركي وارد",
-          description: "حاوية بضائع إلكترونية - ميناء العقبة - بيان جمركي #8821",
-          dateReceived: formatOffsetDate(-2),
-          expectedCompletionDate: formatOffsetDate(3),
-          notes: "تم تسليم الفواتير الأصلية وشهادة المنشأ المصدقة",
-          status: "in_progress",
-          createdAt: serverTimestamp(),
-          createdAtMs: Date.now()
-        },
-        {
-          customerName: "طارق سامي المنصور",
-          phone: "0781122334",
-          transactionType: "تصديق وثائق خارجية",
-          description: "تصديق وكالة تجارية وشهادات خبرة من وزارة الخارجية والسفارة",
-          dateReceived: formatOffsetDate(-6),
-          expectedCompletionDate: formatOffsetDate(-1), // Overdue sample
-          notes: "بانتظار مراجعة القسم القنصلي صباح الغد",
-          status: "in_progress",
-          createdAt: serverTimestamp(),
-          createdAtMs: Date.now() - 1000
-        },
-        {
-          customerName: "مؤسسة البناء الحديث للمقاولات",
-          phone: "0779988776",
-          transactionType: "تجديد رخصة تجارية",
-          description: "تجديد رخصة المهن والسجل التجاري السنوي",
-          dateReceived: formatOffsetDate(-5),
-          expectedCompletionDate: formatOffsetDate(-1),
-          completedAtDate: formatOffsetDate(-1),
-          notes: "تم تسليم الرخصة المجددة للعميل",
-          status: "completed",
-          createdAt: serverTimestamp(),
-          createdAtMs: Date.now() - 2000
-        }
-      ];
-
-      try {
-        const colRef = getTransactionsCollectionRef();
-        for (const item of samples) {
-          await addDoc(colRef, item);
-        }
-        showToast("تمت إضافة 3 معاملات تجريبية حقيقية في قاعدة البيانات", "success");
-      } catch (err) {
-        console.error("Seed Error:", err);
-        showToast("تعذر إضافة البيانات التجريبية: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    // ==================== 8. EVENT LISTENERS & STARTUP ====================
-    document.getElementById("openAddModalBtn").addEventListener("click", openTransactionModal);
-    document.getElementById("searchInput").addEventListener("input", renderDashboardAndTables);
-    document.getElementById("typeFilterSelect").addEventListener("change", renderDashboardAndTables);
-    document.getElementById("overdueFilterSelect").addEventListener("change", renderDashboardAndTables);
-
-    // Close modals on Escape key
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeTransactionModal();
-        closeDetailsModal();
-        closeDeleteModal();
-      }
-    });
-
-    // Set default dates on load
-    document.getElementById("inlineDateReceived").value = getTodayISO();
-
-    // Boot Firebase
-    initFirebase();
+      render();
+    })();
   </script>
-   <script>
-(function ()
- {
-  const KEY = "smart_tx_local_v1";
-  const readAll = () => {
-    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
-    catch { return []; }
-  };
-  const writeAll = (list) => {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
-  };
-  const todayISO = () => new Date().toISOString().split("T")[0];
-  const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[m]));
-  window.__TX_LOCAL__ = { KEY, readAll, writeAll, todayISO, esc };
-})();
-</script>
-  <script>
-(function () {
-  const api = window.__TX_LOCAL__;
-  if (!api) return;
-
-  const injectSaved = () => {
-    const saved = api.readAll();
-    const tbody = document.getElementById("inProgressTableBody");
-    if (!tbody || !saved.length) return;
-    tbody.innerHTML = saved.map(tx => `
-      <tr class="hover:bg-slate-50/90 transition-colors">
-        <td class="py-3.5 px-4 font-bold text-slate-900">${api.esc(tx.customerName)}</td>
-        <td class="py-3.5 px-4"><span class="inline-block font-semibold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg text-xs">${api.esc(tx.transactionType)}</span></td>
-        <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 hidden md:table-cell">${api.esc(tx.dateReceived || api.todayISO())}</td>
-        <td class="py-3.5 px-4 text-xs font-bold text-slate-700">${api.esc(tx.expectedCompletionDate || "غير محدد")}</td>
-        <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">قيد التنفيذ (محلي)</span></td>
-        <td class="py-3.5 px-4 text-center text-xs text-slate-400">محفوظ محلياً</td>
-      </tr>
-    `).join("") + tbody.innerHTML;
-  };
-
-  document.addEventListener("submit", (e) => {
-    const form = e.target;
-    if (!form || !form.matches("form")) return;
-    const nameEl = form.querySelector('input[id*="CustomerName"]');
-    const typeEl = form.querySelector('select[id*="Type"]');
-    const recvEl = form.querySelector('input[id*="DateReceived"]');
-    const expEl  = form.querySelector('input[id*="ExpectedDate"]');
-    if (!nameEl || !typeEl) return;
-    const customerName = nameEl.value.trim();
-    const transactionType = typeEl.value.trim();
-    if (!customerName || !transactionType) return;
-
-    const list = api.readAll();
-    list.unshift({
-      id: "
-        loc_" + Date.
-        now(),
-      customerName,
-      transactionType,
-      dateReceived: (recvEl && recvEl.value) || api.todayISO(),
-      expectedCompletionDate: (expEl && expEl.value) || ""
-    });
-    api.writeAll(list);
-    setTimeout(injectSaved, 150);
-  }, true);
-
-  window.addEventListener("load", () => {
-    setTimeout(injectSaved, 300);
-    setTimeout(injectSaved, 1200);
-  });
-})();
-</script>
-  <script>
-(function () {
-  const api = window.__TX_LOCAL__;
-  if (!api) return;
-
-  const refreshUI = () => {
-    const saved = api.readAll();
-    const tbody = document.getElementById("inProgressTableBody");
-    const wrapper = document.getElementById("inProgressTableWrapper");
-    const empty = document.getElementById("emptyInProgressState");
-    const loading = document.getElementById("loadingIndicator");
-    if (loading) loading.classList.add("hidden");
-
-    if (saved.length > 0 && tbody && wrapper) {
-      if (empty) empty.classList.add("hidden");
-      wrapper.classList.remove("hidden");
-      tbody.innerHTML = saved.map(tx => `
-        <tr class="hover:bg-slate-50/90 transition-colors">
-          <td class="py-3.5 px-4 font-bold text-slate-900">${api.esc(tx.customerName)}</td>
-          <td class="py-3.5 px-4"><span class="inline-block font-semibold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg text-xs">${api.esc(tx.transactionType)}</span></td>
-          <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 hidden md:table-cell">${api.esc(tx.dateReceived || api.todayISO())}</td>
-          <td class="py-3.5 px-4 text-xs font-bold text-slate-700">${api.esc(tx.expectedCompletionDate || "غير محدد")}</td>
-          <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">قيد التنفيذ</span></td>
-          <td class="py-3.5 px-4 text-center text-xs text-emerald-700 font-bold">محفوظة ✓</td>
-        </tr>
-      `).join("");
-    }
-    ["kpiTotal", "kpiInProgress", "badgeTabInProgress"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = saved.length;
-    });
-    const lbl = document.getElementById("inProgressCountLabel");
-    if (lbl) lbl.textContent = saved.length + " معاملة";
-  };
-
-  // منع ظهور رسالة قاعدة البيانات غير متصلة وتسكير النافذة فوراً عند الحفظ
-  const obs = new MutationObserver(() => {
-    const toasts = document.getElementById("toastContainer");
-    if (toasts && toasts.innerText.includes("قاعدة البيانات غير متصلة")) {
-      toasts.innerHTML = "";
-      if (typeof window.closeTransactionModal === "function") window.closeTransactionModal();
-      refreshUI();
-    }
-  });
-  obs.observe(document.body, { childList: true, subtree: true });
-
-  window.addEventListener("load", () => setTimeout(refreshUI, 200));
-  document.addEventListener("submit", () => setTimeout(refreshUI, 100), true);
-})();
-</script>
 </body>
 </html>
