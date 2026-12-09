@@ -1950,7 +1950,9 @@
 
     const list = api.readAll();
     list.unshift({
-      id: "loc_" + Date.now(),
+      id: "
+        loc_" + Date.
+        now(),
       customerName,
       transactionType,
       dateReceived: (recvEl && recvEl.value) || api.todayISO(),
@@ -1964,6 +1966,56 @@
     setTimeout(injectSaved, 300);
     setTimeout(injectSaved, 1200);
   });
+})();
+</script>
+  <script>
+(function () {
+  const api = window.__TX_LOCAL__;
+  if (!api) return;
+
+  const refreshUI = () => {
+    const saved = api.readAll();
+    const tbody = document.getElementById("inProgressTableBody");
+    const wrapper = document.getElementById("inProgressTableWrapper");
+    const empty = document.getElementById("emptyInProgressState");
+    const loading = document.getElementById("loadingIndicator");
+    if (loading) loading.classList.add("hidden");
+
+    if (saved.length > 0 && tbody && wrapper) {
+      if (empty) empty.classList.add("hidden");
+      wrapper.classList.remove("hidden");
+      tbody.innerHTML = saved.map(tx => `
+        <tr class="hover:bg-slate-50/90 transition-colors">
+          <td class="py-3.5 px-4 font-bold text-slate-900">${api.esc(tx.customerName)}</td>
+          <td class="py-3.5 px-4"><span class="inline-block font-semibold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg text-xs">${api.esc(tx.transactionType)}</span></td>
+          <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 hidden md:table-cell">${api.esc(tx.dateReceived || api.todayISO())}</td>
+          <td class="py-3.5 px-4 text-xs font-bold text-slate-700">${api.esc(tx.expectedCompletionDate || "غير محدد")}</td>
+          <td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">قيد التنفيذ</span></td>
+          <td class="py-3.5 px-4 text-center text-xs text-emerald-700 font-bold">محفوظة ✓</td>
+        </tr>
+      `).join("");
+    }
+    ["kpiTotal", "kpiInProgress", "badgeTabInProgress"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = saved.length;
+    });
+    const lbl = document.getElementById("inProgressCountLabel");
+    if (lbl) lbl.textContent = saved.length + " معاملة";
+  };
+
+  // منع ظهور رسالة قاعدة البيانات غير متصلة وتسكير النافذة فوراً عند الحفظ
+  const obs = new MutationObserver(() => {
+    const toasts = document.getElementById("toastContainer");
+    if (toasts && toasts.innerText.includes("قاعدة البيانات غير متصلة")) {
+      toasts.innerHTML = "";
+      if (typeof window.closeTransactionModal === "function") window.closeTransactionModal();
+      refreshUI();
+    }
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+
+  window.addEventListener("load", () => setTimeout(refreshUI, 200));
+  document.addEventListener("submit", () => setTimeout(refreshUI, 100), true);
 })();
 </script>
 </body>
